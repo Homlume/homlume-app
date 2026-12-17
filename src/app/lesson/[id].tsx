@@ -13,13 +13,13 @@ import { Bullet } from '@/components/ui/icons';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Tag } from '@/components/ui/Tag';
 import { FACTS_CHECKED_ON, getLesson, lessons, NOT_ADVICE } from '@/data/lessons';
-import { useSampleProgress } from '@/state/sample-progress';
+import { useProgress } from '@/state/progress';
 import { colors, radius, type } from '@/theme';
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const lesson = getLesson(Number(id));
-  const p = useSampleProgress();
+  const p = useProgress();
 
   if (!lesson) {
     return (

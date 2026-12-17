@@ -1,11 +1,12 @@
 /** Figma: 1 Welcome (11:173) */
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ScrollView, StyleSheet, Text, View, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/Button';
 import { CheckDone, HeroIcon } from '@/components/ui/icons';
+import { useAuth } from '@/state/auth';
 import { colors, fonts, radius, type } from '@/theme';
 
 const points = [
@@ -15,6 +16,10 @@ const points = [
 ];
 
 export default function WelcomeScreen() {
+  const { session } = useAuth();
+  // Already logged in: skip the welcome screen.
+  if (session) return <Redirect href="/home" />;
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar style="light" />
@@ -52,7 +57,7 @@ export default function WelcomeScreen() {
         <Button label="Get started" onPress={() => router.push('/sign-up')} />
         <Pressable
           accessibilityRole="link"
-          onPress={() => router.replace('/home')}
+          onPress={() => router.push('/log-in')}
           style={styles.loginLink}>
           <Text style={styles.login}>I already have an account</Text>
         </Pressable>

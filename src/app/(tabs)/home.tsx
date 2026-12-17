@@ -13,8 +13,8 @@ import { Card } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { StepStatus } from '@/components/ui/StepStatus';
 import { Tag } from '@/components/ui/Tag';
-import { lessons, sampleTask } from '@/data/lessons';
-import { useSampleProgress } from '@/state/sample-progress';
+import { lessons } from '@/data/lessons';
+import { useProgress } from '@/state/progress';
 import { colors, fonts, radius, type } from '@/theme';
 
 function greeting() {
@@ -25,22 +25,19 @@ function greeting() {
 }
 
 export default function HomeScreen() {
-  const p = useSampleProgress();
+  const p = useProgress();
   const current = p.current;
   const pct = p.doneCount / p.total;
 
-  // "This week": the first two lessons plus one sample task.
-  const week = [
-    ...lessons
-      .slice(0, 2)
-      .map((l) => ({
-        key: `l${l.id}`,
-        text: `Read: ${l.title}`,
-        done: p.doneIds.includes(l.id),
-        lessonId: l.id,
-      })),
-    { key: 'task', text: sampleTask, done: false, lessonId: undefined },
-  ];
+  // "This week": your next three lessons (or the last three once you have finished).
+  const start = Math.min(Math.max((current?.id ?? lessons.length) - 1, 0), lessons.length - 3);
+  const week = lessons.slice(start, start + 3).map((l) => ({
+    key: `l${l.id}`,
+    number: l.id,
+    text: `Read: ${l.title}`,
+    done: p.doneIds.includes(l.id),
+    lessonId: l.id,
+  }));
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -53,7 +50,7 @@ export default function HomeScreen() {
             <Text style={[type.bodySmall, { color: colors.mutedText }]}>{greeting()}</Text>
             <Text style={[type.h2, { color: colors.navy }]}>Hi, {p.firstName}</Text>
           </View>
-          <Tag label="Sample data" />
+          {p.isDemo && <Tag label="Sample data" />}
         </View>
 
         <View style={styles.journey}>
@@ -90,13 +87,12 @@ export default function HomeScreen() {
 
         <Text style={[type.h3, { color: colors.navy }]}>This week</Text>
         <Card style={styles.week}>
-          {week.map((item, i) => (
+          {week.map((item) => (
             <Pressable
               key={item.key}
-              disabled={!item.lessonId}
-              onPress={() => item.lessonId && router.push(`/lesson/${item.lessonId}`)}
+              onPress={() => router.push(`/lesson/${item.lessonId}`)}
               style={styles.weekRow}>
-              <StepStatus state={item.done ? 'done' : 'upcoming'} number={i + 1} />
+              <StepStatus state={item.done ? 'done' : 'upcoming'} number={item.number} />
               <Text
                 style={[
                   type.body,

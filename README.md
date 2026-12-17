@@ -5,18 +5,29 @@
 This is the Homlume phone app (iPhone and Android). It is built with **Expo**, a free toolkit
 that lets one set of code run on both kinds of phone.
 
-Right now the app is at **step 3 of the v1 build plan: lessons**. The screens are built from the
-Figma designs. All 8 lessons have real, fact-checked text with their sources
-(see [docs/lesson-sources.md](docs/lesson-sources.md)). Progress is still **sample data** (nothing is saved yet):
+Right now the app is at **step 4 of the v1 build plan: accounts and the privacy policy**. The
+screens are built from the Figma designs. All 8 lessons have real, fact-checked text with their
+sources (see [docs/lesson-sources.md](docs/lesson-sources.md)).
+
+**Demo mode or real accounts.** Until a Supabase project is connected, the app runs in
+**demo mode**: it shows sample data and saves nothing. Once you follow
+[docs/accounts-setup.md](docs/accounts-setup.md) (part A) and create the `.env` file, people can
+sign up with email and password, their progress is saved, and Profile lets them edit their
+details, download their data or delete their account. Google and Apple buttons appear only after
+parts B and C of that guide.
+
+The screens:
 
 1. **Welcome** (navy screen with the roof-and-check icon)
-2. **Sign up** (name, email, password, journey stage, province, terms)
+2. **Sign up** and **Log in** (email and password, forgot password; Google and Apple when switched on)
 3. **Home** (your journey progress, next step, this week)
 4. **Learn** (the 8-topic learning path)
 5. **Lesson** (each lesson, its sources and the not-advice notice, with Save and Mark as done)
 
-**Tools** and **Profile** are still placeholders. Tapping "Mark as done" really moves you along
-the path, but it resets when you close the app.
+6. **Profile** (your details, download my data, delete my account, privacy policy, terms, log out)
+7. **Privacy policy** and **Terms of use** (drafts for the lawyer, marked as drafts on screen)
+
+**Tools** is still a placeholder (step 5).
 
 <img src="docs/preview-screens.png" alt="Welcome, Sign up, Home, Learn and Lesson screens" width="100%">
 
@@ -74,7 +85,13 @@ time and 1 minute after that.
 | Lesson page | `src/app/lesson/[id].tsx` |
 | Lesson text and sources | `src/data/lessons.ts` |
 | Fact-check notes for every lesson | `docs/lesson-sources.md` |
-| Sample progress (kept in memory only) | `src/state/sample-progress.tsx` |
+| Progress and profile (saved in Supabase, or sample data in demo mode) | `src/state/progress.tsx` |
+| Sign-in logic (email, Google, Apple, reset, delete) | `src/state/auth.tsx` |
+| Supabase connection and on/off switches | `src/lib/supabase.ts`, `src/lib/config.ts`, `.env.example` |
+| Database tables and privacy rules | `supabase/migrations/` |
+| "Delete my account" server function | `supabase/functions/delete-account/` |
+| Privacy policy and terms (draft) | `src/data/legal.ts`, copies in `docs/` |
+| How to set up accounts | `docs/accounts-setup.md` |
 | Buttons, cards, tags, chips, icons | `src/components/ui/` |
 | The "Homlume" wordmark with the yellow dot | `src/components/Wordmark.tsx` |
 | App icon and splash screen images | `assets/` |
@@ -108,8 +125,8 @@ Those wait until after the lawyer review.
 
 1. **Setup** (done): app skeleton, four tabs, brand colours and fonts.
 2. **Look and feel** (done): real screens from the Figma designs.
-3. **Lessons** (this step): 8 plain-language lessons, fact-checked, with sources.
-4. Accounts and the privacy policy.
+3. **Lessons** (done): 8 plain-language lessons, fact-checked, with sources.
+4. **Accounts and the privacy policy** (this step).
 5. Tools: cost calculator and buying checklist.
 6. Testing with 10 to 20 people, then the app stores (after the lawyer review).
 

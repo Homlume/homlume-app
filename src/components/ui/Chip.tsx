@@ -3,7 +3,15 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors, radius, type } from '@/theme';
 
 /** Figma: Chip (State=Default / Selected) */
-export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+export function Chip({
+  label,
+  selected,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+}) {
   return (
     <Pressable
       accessibilityRole="radio"

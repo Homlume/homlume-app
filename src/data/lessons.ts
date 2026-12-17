@@ -435,6 +435,3 @@ export const lessons: Lesson[] = [
 export function getLesson(id: number) {
   return lessons.find((l) => l.id === id);
 }
-
-/** SAMPLE extra task for the Home "This week" card. */
-export const sampleTask = 'Write 3 questions to ask a lender';
