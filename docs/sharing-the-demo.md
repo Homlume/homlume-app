@@ -39,10 +39,10 @@ Delete or rename the `.env` file first so the demo stays in demo mode. Then, in 
 `homlume-app` folder:
 
 ```
-npx expo export --platform web
+npm run demo:web
 ```
 
-The demo is in the new `dist` folder. Drag that folder to Netlify, as in step 2.
+The demo is in the new `homlume-demo` folder. Drag that folder to Netlify, as in step 2.
 
 ## Tester feedback form (5 minutes)
 
