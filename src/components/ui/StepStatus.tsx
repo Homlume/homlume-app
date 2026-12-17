@@ -17,7 +17,9 @@ export function StepStatus({ state, number }: { state: StepState; number: number
   const current = state === 'current';
   return (
     <View style={[styles.box, styles.circle, current ? styles.current : styles.upcoming]}>
-      <Text style={[type.label, { color: current ? colors.white : colors.mutedText }]}>{number}</Text>
+      <Text style={[type.label, { color: current ? colors.white : colors.mutedText }]}>
+        {number}
+      </Text>
     </View>
   );
 }

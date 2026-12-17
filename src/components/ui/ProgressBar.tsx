@@ -16,7 +16,10 @@ export function ProgressBar({ value, tone = 'light' }: Props) {
     <View
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}
-      style={[styles.track, { backgroundColor: tone === 'onNavy' ? colors.white : colors.neutral }]}>
+      style={[
+        styles.track,
+        { backgroundColor: tone === 'onNavy' ? colors.white : colors.neutral },
+      ]}>
       <View
         style={[
           styles.fill,

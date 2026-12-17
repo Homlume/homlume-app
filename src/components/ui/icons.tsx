@@ -47,7 +47,11 @@ export function ToolsIcon({ color = colors.mutedText, size = 24 }: TabIconProps)
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Rect x={5} y={3} width={14} height={18} rx={2.5} stroke={color} {...line} />
       <Path d="M8.5 7.5H15.5" stroke={color} {...line} />
-      <Path d="M9 12H9.01M12 12H12.01M15 12H15.01M9 16H9.01M12 16H12.01M15 16H15.01" stroke={color} {...line} />
+      <Path
+        d="M9 12H9.01M12 12H12.01M15 12H15.01M9 16H9.01M12 16H12.01M15 16H15.01"
+        stroke={color}
+        {...line}
+      />
     </Svg>
   );
 }
@@ -75,7 +79,13 @@ export function CheckDone({ height = 22 }: { height?: number }) {
   return (
     <Svg width={(height * 50.5) / 52.23} height={height} viewBox="0 0 51 53" fill="none">
       <Path d={DISC} fill={colors.yellow} />
-      <Path d={CHECK} stroke={colors.navy} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+      <Path
+        d={CHECK}
+        stroke={colors.navy}
+        strokeWidth={7}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </Svg>
   );
 }
@@ -87,7 +97,13 @@ export function CheckNavy({ height = 20, checked = true }: { height?: number; ch
       {checked ? (
         <>
           <Path d={DISC} fill={colors.navy} />
-          <Path d={CHECK} stroke={colors.yellow} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+          <Path
+            d={CHECK}
+            stroke={colors.yellow}
+            strokeWidth={7}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </>
       ) : (
         <Path d={DISC} fill={colors.white} stroke={colors.border} strokeWidth={4} />
@@ -109,12 +125,24 @@ export function HeroIcon({ width = 200 }: { width?: number }) {
           d="M139 58.8H131C129.343 58.8 128 60.1163 128 61.74V87.22C128 88.8437 129.343 90.16 131 90.16H139C140.657 90.16 142 88.8437 142 87.22V61.74C142 60.1163 140.657 58.8 139 58.8Z"
           fill={colors.white}
         />
-        <Path d="M40 111.72L100 58.8L160 111.72" stroke={colors.white} strokeWidth={12.6} strokeLinecap="round" strokeLinejoin="round" />
+        <Path
+          d="M40 111.72L100 58.8L160 111.72"
+          stroke={colors.white}
+          strokeWidth={12.6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
         <Path
           d="M100 150.92C113.255 150.92 124 140.39 124 127.4C124 114.41 113.255 103.88 100 103.88C86.7452 103.88 76 114.41 76 127.4C76 140.39 86.7452 150.92 100 150.92Z"
           fill={colors.yellow}
         />
-        <Path d="M89 127.4L97 135.24L112 119.56" stroke={colors.navy} strokeWidth={4.9} strokeLinecap="round" strokeLinejoin="round" />
+        <Path
+          d="M89 127.4L97 135.24L112 119.56"
+          stroke={colors.navy}
+          strokeWidth={4.9}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </G>
       <Defs>
         <ClipPath id="hero-clip">

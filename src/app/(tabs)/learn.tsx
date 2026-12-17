@@ -11,11 +11,11 @@ import { ProgressBar } from '@/components/ui/ProgressBar';
 import { StepStatus, type StepState } from '@/components/ui/StepStatus';
 import { Tag } from '@/components/ui/Tag';
 import { lessons, PATH_TITLE } from '@/data/lessons';
-import { useSampleProgress } from '@/state/sample-progress';
+import { useProgress } from '@/state/progress';
 import { colors, fonts, radius, type } from '@/theme';
 
 export default function LearnScreen() {
-  const p = useSampleProgress();
+  const p = useProgress();
   const totalMinutes = lessons.reduce((s, l) => s + l.minutes, 0);
 
   return (
@@ -33,7 +33,7 @@ export default function LearnScreen() {
             <Text style={[type.label, { color: colors.navy }]}>
               {p.doneCount} of {p.total} done
             </Text>
-            <Tag label="Sample data" />
+            {p.isDemo && <Tag label="Sample data" />}
           </View>
           <ProgressBar value={p.doneCount / p.total} />
         </View>
