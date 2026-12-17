@@ -25,6 +25,8 @@ export type Slide =
       body?: string[];
       /** A short list */
       points?: string[];
+      /** Short paragraphs shown after the list and example */
+      after?: string[];
       /** A worked example with real-looking numbers */
       example?: { title: string; lines: string[] };
       /** A yellow "good to know" box */

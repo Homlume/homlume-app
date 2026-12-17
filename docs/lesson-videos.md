@@ -1,7 +1,7 @@
 # Lesson summary videos (AI presenter)
 
 Each lesson ends with a short summary video. Freida chose a **realistic AI presenter**
-(17 Dec 2026). Until a video is added, the app shows "Video coming soon" and an "In short" list.
+(17 Dec 2026), then decided to leave the pages as "Video coming soon" for now. No videos are being made yet. Until a video is added, the app shows "Video coming soon" and an "In short" list.
 
 ## Options and cost (checked 17 December 2026, US dollars, before tax)
 
@@ -38,7 +38,7 @@ Prices change often. Check the pricing page before paying.
 5. Send the MP4 files to Claude. They go online with the app (or in Supabase storage), and the
    link goes in `src/data/lesson-slides.ts` under `video.url` for each lesson.
 
-## Scripts (lessons 1 to 3)
+## Scripts (all 8 lessons)
 
 The same scripts are kept in `src/data/lesson-slides.ts` (`video.script`).
 
@@ -59,3 +59,35 @@ Welcome back. When you buy a home, the mortgage is only part of the story. Every
 _About 68 seconds (170 words)._
 
 Welcome back. Closing day is when the home becomes yours, and you need more than your down payment. Closing costs include your lawyer’s fees, registering the title and the mortgage, a home inspection, sometimes an appraisal, home insurance and adjustments. CMHC suggests planning for about one and a half to four percent of the price. On a three hundred thousand dollar home, that is about four thousand five hundred to twelve thousand dollars. In Saskatchewan there is no land transfer tax, but the land titles office, ISC, charges a fee of point four percent of the home’s value, twelve hundred dollars on that same home, plus a fee to register your mortgage. If your down payment is under twenty percent, there is also six percent sales tax on your mortgage insurance, paid in cash at closing. Adjustments settle up bills with the seller, so you each pay only for your own days. Ask your lawyer for an estimate early, and keep that money ready. See you in the next lesson.
+
+### Lesson 4: How mortgages work
+
+_About 70 seconds (174 words)._
+
+Welcome back. A mortgage is a loan to buy a home, and the home is the guarantee. Each payment pays some interest and pays back some of the loan. In Canada, the minimum down payment is five percent on a home up to five hundred thousand dollars, ten percent on the part above that, and twenty percent if the home costs one and a half million or more. Put down less than twenty percent, and you pay mortgage loan insurance. It protects the lender, not you, and it usually costs between about three and four percent of the loan. Two words to know: amortization is the total time to pay off the loan, like twenty-five years. The term is your current contract, often five years, and then you renew. A longer amortization means smaller payments, but much more interest. Finally, lenders stress test you at your rate plus two percent, or five point two five percent, whichever is higher. Get pre-approved, and talk to more than one lender. See you in the next lesson.
+
+### Lesson 5: Property taxes and utilities
+
+_About 57 seconds (143 words)._
+
+Welcome back. When you own a home, you pay property tax and utilities. Property tax pays for roads, snow clearing, parks, libraries and schools. In Regina, the city gives your home an assessed value, tax is charged on eighty percent of it, and the city, library and school rates are applied. The bill comes in May and is due June thirtieth, or you can join TIPPS and pay monthly. Some lenders pay the tax for you as part of your mortgage payment, so ask yours. Then there are utilities: electricity, heating, water and sewer, internet and phone. Set them up in your name before closing day. And remember that prairie winters make heating costs much higher. Before you buy, ask for last year’s property tax and utility bills, so you know the real cost of the home. See you in the next lesson.
+
+### Lesson 6: Legal steps and your lawyer
+
+_About 60 seconds (149 words)._
+
+Welcome back. In Saskatchewan, a lawyer handles the legal side of buying a home, so choose one before you sign an offer. First, you make an offer, usually with conditions, like getting your mortgage approved and a home inspection. If a condition isn’t met, you can usually walk away. Once the conditions are met or removed, the deal is firm. Next, your lawyer checks the title, to make sure the seller really owns the home and there are no debts registered against it. Then your lawyer prepares the papers, works with your lender, and prepares a statement of adjustments, which splits costs like property tax with the seller. Make sure your home insurance is in place before closing day: your lender will ask for proof. On closing day, the money moves, the title is registered in your name, and you get the keys. See you in the next lesson.
+
+### Lesson 7: Home insurance
+
+_About 58 seconds (144 words)._
+
+Welcome back. Home insurance helps pay for damage or loss, so one bad day doesn’t ruin your finances, and if you have a mortgage, your lender will want it. A policy usually has four parts: the building, your belongings, liability if someone is hurt on your property, and extra living costs if you can’t live at home for a while. Some things are often not covered unless you add them, like floods, earthquakes, damage from poor upkeep, or a business you run from home. Read the exclusions. The deductible is the part of a claim you pay yourself. With a one thousand dollar deductible and five thousand dollars of damage, you pay one thousand and the insurer pays four. Get quotes from more than one insurer, compare what is covered, and keep photos and receipts of your belongings. See you in the next lesson.
+
+### Lesson 8: Maintenance and repairs
+
+_About 60 seconds (149 words)._
+
+Welcome back to the last lesson. As a homeowner, there is no landlord to call, but small jobs done on time help you avoid big repairs. In spring, check the roof and eavestroughs, and make sure water drains away from the house. In summer, look for cracks and check windows and doors. In fall, clean the eavestroughs and have your furnace serviced. In winter, clear snow and keep the home heated so pipes don’t freeze. All year, change furnace filters and test your smoke and carbon monoxide alarms. Roofs, furnaces, water heaters and appliances wear out, so ask the home inspector how old they are. Save one to three percent of your home’s value each year for upkeep, and keep at least three months of mortgage payments for emergencies. Congratulations, you have finished the learning path. Try your numbers in the Tools, and good luck on your journey home.
+
+

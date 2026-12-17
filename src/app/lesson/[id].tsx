@@ -186,6 +186,11 @@ function ContentSlide({ slide }: { slide: Extract<Slide, { kind: 'content' }> })
           ))}
         </View>
       )}
+      {slide.after?.map((t) => (
+        <Text key={t} style={[type.body, { color: colors.navy }]}>
+          {t}
+        </Text>
+      ))}
       {slide.tip && (
         <View style={styles.tip}>
           <Text style={[type.label, { color: colors.navy }]}>{slide.tip.title}</Text>

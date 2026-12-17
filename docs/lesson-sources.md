@@ -36,9 +36,9 @@ the lessons before launch.
 - **"$300,000 home" examples** are our own arithmetic using the sourced percentages.
 - **"Saskatchewan has no separate land transfer tax"**. ISC charges a title fee instead. Worth confirming with the lawyer.
 
-## In-depth slides (lessons 1 to 3), 17 December 2026
+## In-depth slides (all 8 lessons), 17 December 2026
 
-The slides, quizzes and video scripts in `src/data/lesson-slides.ts` only use facts already checked
-above, plus the Saskatchewan 6% sales tax on mortgage insurance (paid in cash at closing), checked for
+The slides, quizzes and video scripts (lessons 1 to 3 on 17 Dec, 4 to 8 later that day) in `src/data/lesson-slides.ts` only use facts already checked
+above, plus the Saskatchewan 6% sales tax on mortgage insurance (paid in cash at closing), and the CMHC premium rates (4.00% / 3.10% / 2.80%), both checked for
 the cost calculator (see `docs/calculator-rules.md`). Worked examples use round, made-up numbers and
 say so on screen.
