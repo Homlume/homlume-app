@@ -33,7 +33,7 @@ export const privacyPolicy: LegalDoc = {
         'When you create an account: your name, email address and password. Your password is stored scrambled (hashed) by our database provider; we never see it.',
         'If you sign in with Google or Apple: your name and email address from that account. Apple lets you hide your real email; if you do, we only get a forwarding address.',
         'What you tell us: where you are in your home journey (for example "Renting now") and your province.',
-        'How you use the lessons: which lessons you have finished or saved, and when.',
+        'How you use the app: which lessons you have finished or saved, which buying checklist steps you have ticked, and when. Numbers you type into the cost calculator are not saved or sent anywhere.',
         'Technical records our providers keep to run and protect the service, such as sign-in times and IP addresses in security logs.',
         'We do not collect your location, contacts, photos, income, banking details or government ID. We do not use advertising or tracking tools.',
       ],

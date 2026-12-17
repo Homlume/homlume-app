@@ -57,6 +57,8 @@ function AppStack() {
       <Stack.Screen name="log-in" />
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="lesson/[id]" />
+      <Stack.Screen name="tools/calculator" />
+      <Stack.Screen name="tools/checklist" />
       <Stack.Screen name="auth-callback" />
       <Stack.Screen name="reset-password" />
       <Stack.Screen name="privacy" />

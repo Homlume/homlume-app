@@ -49,6 +49,9 @@ type ProgressState = Profile & {
   email: string | null;
   doneIds: number[];
   savedIds: number[];
+  /** Ticked items on the buying checklist (ids from src/data/checklist.ts). */
+  checkedIds: string[];
+  toggleChecked: (itemId: string) => Promise<void>;
   setProfile: (p: ProfileUpdate) => Promise<void>;
   markDone: (id: number) => Promise<void>;
   toggleSaved: (id: number) => Promise<void>;
@@ -62,6 +65,7 @@ const demoProfile: Profile = {
   stage: 'New to Canada',
   province: 'Saskatchewan',
 };
+const demoChecked = ['credit-report', 'budget'];
 const emptyProfile: Profile = { name: '', stage: 'New to Canada', province: 'Saskatchewan' };
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
@@ -72,6 +76,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [profile, setProfileState] = useState<Profile>(demoProfile);
   const [doneIds, setDoneIds] = useState<number[]>([1, 2]);
   const [savedIds, setSavedIds] = useState<number[]>([]);
+  const [checkedIds, setCheckedIds] = useState<string[]>(demoChecked);
 
   // Load the signed-in person's data; go back to sample data when signed out.
   useEffect(() => {
@@ -79,20 +84,23 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setProfileState(demoProfile);
       setDoneIds([1, 2]);
       setSavedIds([]);
+      setCheckedIds(demoChecked);
       return;
     }
     setProfileState(emptyProfile);
     setDoneIds([]);
     setSavedIds([]);
+    setCheckedIds([]);
     let cancelled = false;
     (async () => {
-      const [{ data: p }, { data: rows }] = await Promise.all([
+      const [{ data: p }, { data: rows }, { data: ticks }] = await Promise.all([
         supabase
           .from('profiles')
           .select('full_name, journey_stage, province')
           .eq('id', userId)
           .maybeSingle(),
         supabase.from('lesson_progress').select('lesson_id, done_at, saved').eq('user_id', userId),
+        supabase.from('checklist_progress').select('item_id').eq('user_id', userId),
       ]);
       if (cancelled) return;
       if (p) {
@@ -106,6 +114,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       }
       setDoneIds((rows ?? []).filter((r) => r.done_at).map((r) => r.lesson_id));
       setSavedIds((rows ?? []).filter((r) => r.saved).map((r) => r.lesson_id));
+      setCheckedIds((ticks ?? []).map((r) => r.item_id));
     })();
     return () => {
       cancelled = true;
@@ -157,17 +166,38 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [userId, savedIds],
   );
 
+  const toggleChecked = useCallback(
+    async (itemId: string) => {
+      const checked = !checkedIds.includes(itemId);
+      setCheckedIds((ids) => (checked ? [...ids, itemId] : ids.filter((x) => x !== itemId)));
+      if (!supabase || !userId) return;
+      if (checked) {
+        await supabase
+          .from('checklist_progress')
+          .upsert({ user_id: userId, item_id: itemId }, { onConflict: 'user_id,item_id' });
+      } else {
+        await supabase
+          .from('checklist_progress')
+          .delete()
+          .eq('user_id', userId)
+          .eq('item_id', itemId);
+      }
+    },
+    [userId, checkedIds],
+  );
+
   /** Everything we store about you, as readable JSON (for "Download my data"). */
   const exportData = useCallback(async () => {
     if (!supabase || !userId) {
       return JSON.stringify({ note: 'Demo mode: nothing is stored.' }, null, 2);
     }
-    const [{ data: p }, { data: rows }] = await Promise.all([
+    const [{ data: p }, { data: rows }, { data: ticks }] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
       supabase
         .from('lesson_progress')
         .select('lesson_id, done_at, saved, updated_at')
         .eq('user_id', userId),
+      supabase.from('checklist_progress').select('item_id, checked_at').eq('user_id', userId),
     ]);
     return JSON.stringify(
       {
@@ -179,6 +209,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         },
         profile: p,
         lesson_progress: rows ?? [],
+        checklist_progress: ticks ?? [],
       },
       null,
       2,
@@ -192,12 +223,26 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       email: session?.user.email ?? null,
       doneIds,
       savedIds,
+      checkedIds,
+      toggleChecked,
       setProfile,
       markDone,
       toggleSaved,
       exportData,
     }),
-    [profile, isDemo, session, doneIds, savedIds, setProfile, markDone, toggleSaved, exportData],
+    [
+      profile,
+      isDemo,
+      session,
+      doneIds,
+      savedIds,
+      checkedIds,
+      toggleChecked,
+      setProfile,
+      markDone,
+      toggleSaved,
+      exportData,
+    ],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

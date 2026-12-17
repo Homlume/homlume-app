@@ -28,7 +28,8 @@ app, which we will make together in step 6. Email and password works in Expo Go.
    - Click **Create new project** and wait a minute or two.
 3. **Create the tables.** In the left menu, open **SQL Editor**, click **New query**, paste
    everything from `supabase/migrations/20261217000000_accounts.sql`, and click **Run**.
-   It should say "Success. No rows returned".
+   It should say "Success. No rows returned". Then do the same with
+   `supabase/migrations/20261217010000_checklist.sql` (the buying checklist).
 4. **Add the app's web addresses.** Left menu, **Authentication**, then **URL Configuration**.
    - Site URL: `https://homlume.com`
    - Under **Redirect URLs**, add these two:
@@ -87,6 +88,8 @@ app, which we will make together in step 6. Email and password works in Expo Go.
 
 - **profiles**: name, journey stage, province, when the terms were accepted.
 - **lesson_progress**: which lessons are done or saved, and when.
+- **checklist_progress**: which buying checklist steps are ticked, and when.
+- The cost calculator saves nothing.
 - Email and password are handled by Supabase's sign-in system. Passwords are stored scrambled.
 - Every table only lets a person read and change **their own** rows.
 - **Delete my account** in Profile removes the account and everything above, straight away.

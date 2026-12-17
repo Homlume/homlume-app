@@ -5,7 +5,7 @@
 This is the Homlume phone app (iPhone and Android). It is built with **Expo**, a free toolkit
 that lets one set of code run on both kinds of phone.
 
-Right now the app is at **step 4 of the v1 build plan: accounts and the privacy policy**. The
+Right now the app is at **steps 4 and 5 of the v1 build plan: accounts, the privacy policy and the tools**. The
 screens are built from the Figma designs. All 8 lessons have real, fact-checked text with their
 sources (see [docs/lesson-sources.md](docs/lesson-sources.md)).
 
@@ -27,7 +27,11 @@ The screens:
 6. **Profile** (your details, download my data, delete my account, privacy policy, terms, log out)
 7. **Privacy policy** and **Terms of use** (drafts for the lawyer, marked as drafts on screen)
 
-**Tools** is still a placeholder (step 5).
+8. **Tools**: a **cost calculator** (down payment, mortgage insurance, monthly costs, cash for
+   closing day, a stress test guide) and a **home buying checklist** (19 steps, each linked to
+   its lesson). The rules behind the calculator are in [docs/calculator-rules.md](docs/calculator-rules.md).
+
+<img src="docs/preview-tools.png" alt="Tools, cost calculator and checklist screens" width="100%">
 
 <img src="docs/preview-screens.png" alt="Welcome, Sign up, Home, Learn and Lesson screens" width="100%">
 
@@ -90,6 +94,9 @@ time and 1 minute after that.
 | Supabase connection and on/off switches | `src/lib/supabase.ts`, `src/lib/config.ts`, `.env.example` |
 | Database tables and privacy rules | `supabase/migrations/` |
 | "Delete my account" server function | `supabase/functions/delete-account/` |
+| Cost calculator maths and rules | `src/lib/costs.ts`, `docs/calculator-rules.md` |
+| Calculator and checklist screens | `src/app/tools/` |
+| Checklist steps | `src/data/checklist.ts` |
 | Privacy policy and terms (draft) | `src/data/legal.ts`, copies in `docs/` |
 | How to set up accounts | `docs/accounts-setup.md` |
 | Buttons, cards, tags, chips, icons | `src/components/ui/` |
@@ -127,7 +134,7 @@ Those wait until after the lawyer review.
 2. **Look and feel** (done): real screens from the Figma designs.
 3. **Lessons** (done): 8 plain-language lessons, fact-checked, with sources.
 4. **Accounts and the privacy policy** (this step).
-5. Tools: cost calculator and buying checklist.
+5. **Tools: cost calculator and buying checklist** (this step).
 6. Testing with 10 to 20 people, then the app stores (after the lawyer review).
 
 ## For developers
