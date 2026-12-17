@@ -37,6 +37,13 @@ export default function ToolsScreen() {
         />
 
         <ToolCard
+          icon="cash-outline"
+          title="Mortgage calculator"
+          text="Your payment, how often you pay, total interest, and what you still owe each year."
+          href="/tools/mortgage"
+        />
+
+        <ToolCard
           icon="checkbox-outline"
           title="Home buying checklist"
           text="Every step from getting ready to moving in, in order."

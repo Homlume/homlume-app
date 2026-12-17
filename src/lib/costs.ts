@@ -137,3 +137,94 @@ export function parseAmount(text: string): number {
   const n = Number(text.replace(/[^0-9.]/g, ''));
   return Number.isFinite(n) ? n : 0;
 }
+
+/* ---------- Mortgage calculator ---------- */
+
+export type Frequency =
+  | 'monthly'
+  | 'semi-monthly'
+  | 'bi-weekly'
+  | 'accelerated bi-weekly'
+  | 'weekly'
+  | 'accelerated weekly';
+
+export const frequencies: { id: Frequency; label: string; perYear: number }[] = [
+  { id: 'monthly', label: 'Monthly', perYear: 12 },
+  { id: 'semi-monthly', label: 'Twice a month', perYear: 24 },
+  { id: 'bi-weekly', label: 'Every 2 weeks', perYear: 26 },
+  { id: 'accelerated bi-weekly', label: 'Every 2 weeks (faster)', perYear: 26 },
+  { id: 'weekly', label: 'Weekly', perYear: 52 },
+  { id: 'accelerated weekly', label: 'Weekly (faster)', perYear: 52 },
+];
+
+export type YearRow = {
+  year: number;
+  principalPaid: number;
+  interestPaid: number;
+  balance: number;
+};
+
+export type MortgagePlan = {
+  payment: number;
+  perYear: number;
+  /** How long it really takes to pay off (accelerated payments finish early) */
+  payoffYears: number;
+  totalPaid: number;
+  totalInterest: number;
+  rows: YearRow[];
+};
+
+/**
+ * Payment schedule for a Canadian fixed-rate mortgage (interest compounded twice a year).
+ * "Accelerated" payments are the monthly payment split in 2 (or 4), paid every 2 weeks
+ * (or every week): you make the equivalent of one extra monthly payment a year.
+ */
+export function mortgagePlan(
+  principal: number,
+  annualRatePct: number,
+  years: number,
+  freq: Frequency,
+): MortgagePlan {
+  const f = frequencies.find((x) => x.id === freq) ?? frequencies[0];
+  const perYear = f.perYear;
+  const empty = { payment: 0, perYear, payoffYears: 0, totalPaid: 0, totalInterest: 0, rows: [] };
+  if (principal <= 0 || years <= 0) return empty;
+  const i = annualRatePct > 0 ? Math.pow(1 + annualRatePct / 100 / 2, 2 / perYear) - 1 : 0;
+  let payment: number;
+  if (freq === 'accelerated bi-weekly')
+    payment = monthlyPayment(principal, annualRatePct, years) / 2;
+  else if (freq === 'accelerated weekly')
+    payment = monthlyPayment(principal, annualRatePct, years) / 4;
+  else {
+    const n = years * perYear;
+    payment = i === 0 ? principal / n : (principal * i) / (1 - Math.pow(1 + i, -n));
+  }
+  let balance = principal;
+  let totalInterest = 0;
+  let totalPaid = 0;
+  let periods = 0;
+  const rows: YearRow[] = [];
+  let yPrincipal = 0;
+  let yInterest = 0;
+  while (balance > 0.005 && periods < years * perYear + perYear) {
+    const interest = balance * i;
+    const pay = Math.min(payment, balance + interest);
+    balance = balance + interest - pay;
+    totalInterest += interest;
+    totalPaid += pay;
+    yInterest += interest;
+    yPrincipal += pay - interest;
+    periods++;
+    if (periods % perYear === 0 || balance <= 0.005) {
+      rows.push({
+        year: Math.ceil(periods / perYear),
+        principalPaid: yPrincipal,
+        interestPaid: yInterest,
+        balance: Math.max(0, balance),
+      });
+      yPrincipal = 0;
+      yInterest = 0;
+    }
+  }
+  return { payment, perYear, payoffYears: periods / perYear, totalPaid, totalInterest, rows };
+}

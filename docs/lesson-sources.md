@@ -35,3 +35,10 @@ the lessons before launch.
   home-care advice, not a rule or a number. A home inspector or the lawyer review can confirm it.
 - **"$300,000 home" examples** are our own arithmetic using the sourced percentages.
 - **"Saskatchewan has no separate land transfer tax"**. ISC charges a title fee instead. Worth confirming with the lawyer.
+
+## In-depth slides (lessons 1 to 3), 17 December 2026
+
+The slides, quizzes and video scripts in `src/data/lesson-slides.ts` only use facts already checked
+above, plus the Saskatchewan 6% sales tax on mortgage insurance (paid in cash at closing), checked for
+the cost calculator (see `docs/calculator-rules.md`). Worked examples use round, made-up numbers and
+say so on screen.

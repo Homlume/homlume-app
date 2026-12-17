@@ -67,6 +67,7 @@ export function SideMenu({ open, onClose }: { open: boolean; onClose: () => void
       items: [
         { icon: 'book-outline', label: 'Learning path', onPress: go('/learn') },
         { icon: 'calculator-outline', label: 'Cost calculator', onPress: go('/tools/calculator') },
+        { icon: 'cash-outline', label: 'Mortgage calculator', onPress: go('/tools/mortgage') },
         { icon: 'checkbox-outline', label: 'Buying checklist', onPress: go('/tools/checklist') },
       ],
     },

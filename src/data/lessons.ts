@@ -7,12 +7,48 @@
  * at least once a year. See docs/lesson-sources.md for the fact-check notes.
  */
 
+import { deepLessons } from './lesson-slides';
+
 export type LessonSection =
   | { kind: 'paragraph'; text: string }
   | { kind: 'list'; title: string; items: string[] }
   | { kind: 'tip'; title: string; text: string };
 
 export type Source = { title: string; url: string };
+
+/** One screen of a lesson. Lessons move one slide at a time with Next and Back. */
+export type Slide =
+  | {
+      kind: 'content';
+      title: string;
+      /** Short paragraphs */
+      body?: string[];
+      /** A short list */
+      points?: string[];
+      /** A worked example with real-looking numbers */
+      example?: { title: string; lines: string[] };
+      /** A yellow "good to know" box */
+      tip?: { title: string; text: string };
+    }
+  | {
+      kind: 'quiz';
+      question: string;
+      options: string[];
+      /** Index of the right option in `options` */
+      answer: number;
+      /** Shown after the person answers, right or wrong */
+      explain: string;
+    };
+
+/** The last page of each lesson: a short video that sums it all up. */
+export type LessonVideo = {
+  /** Link to the finished video (mp4). Leave empty until the video is made. */
+  url?: string;
+  /** What the video says, in short. Shown as "In short" under the video. */
+  keyPoints: string[];
+  /** Full narration for whoever makes the video (about 60 to 90 seconds). */
+  script: string;
+};
 
 export type Lesson = {
   id: number;
@@ -24,7 +60,11 @@ export type Lesson = {
   /** Short description used on the Home "Next step" card */
   summary: string;
   minutes: number;
+  /** Older, shorter format. Used to make slides when `slides` is not written yet. */
   sections: LessonSection[];
+  /** In-depth slides with quizzes (5 to 8 slides). */
+  slides?: Slide[];
+  video?: LessonVideo;
   sources: Source[];
 };
 
@@ -104,7 +144,7 @@ const src = {
   },
 } satisfies Record<string, Source>;
 
-export const lessons: Lesson[] = [
+const baseLessons: Lesson[] = [
   {
     id: 1,
     title: 'Is owning right for you now?',
@@ -432,6 +472,28 @@ export const lessons: Lesson[] = [
   },
 ];
 
+/** The path, with the in-depth slides (src/data/lesson-slides.ts) added where written. */
+export const lessons: Lesson[] = baseLessons.map((l) => {
+  const deep = deepLessons[l.id];
+  return deep ? { ...l, minutes: deep.minutes, slides: deep.slides, video: deep.video } : l;
+});
+
 export function getLesson(id: number) {
   return lessons.find((l) => l.id === id);
+}
+
+/** The slides for a lesson: the in-depth ones, or one slide per old section. */
+export function slidesFor(lesson: Lesson): Slide[] {
+  if (lesson.slides?.length) return lesson.slides;
+  return lesson.sections.map((sec, i): Slide => {
+    if (sec.kind === 'paragraph') {
+      return {
+        kind: 'content',
+        title: i === 0 ? lesson.headline : 'Keep in mind',
+        body: [sec.text],
+      };
+    }
+    if (sec.kind === 'list') return { kind: 'content', title: sec.title, points: sec.items };
+    return { kind: 'content', title: sec.title, tip: { title: sec.title, text: sec.text } };
+  });
 }
