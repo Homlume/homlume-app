@@ -65,7 +65,9 @@ const demoProfile: Profile = {
   stage: 'New to Canada',
   province: 'Saskatchewan',
 };
-const demoChecked = ['credit-report', 'budget'];
+// Demo mode starts like a brand-new person: nothing done yet.
+const demoDone: number[] = [];
+const demoChecked: string[] = [];
 const emptyProfile: Profile = { name: '', stage: 'New to Canada', province: 'Saskatchewan' };
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
@@ -74,7 +76,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const isDemo = !supabase || !userId;
 
   const [profile, setProfileState] = useState<Profile>(demoProfile);
-  const [doneIds, setDoneIds] = useState<number[]>([1, 2]);
+  const [doneIds, setDoneIds] = useState<number[]>(demoDone);
   const [savedIds, setSavedIds] = useState<number[]>([]);
   const [checkedIds, setCheckedIds] = useState<string[]>(demoChecked);
 
@@ -82,7 +84,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!supabase || !userId) {
       setProfileState(demoProfile);
-      setDoneIds([1, 2]);
+      setDoneIds(demoDone);
       setSavedIds([]);
       setCheckedIds(demoChecked);
       return;

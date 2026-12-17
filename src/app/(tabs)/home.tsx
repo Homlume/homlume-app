@@ -81,7 +81,10 @@ export default function HomeScreen() {
               {current.summary ? `${current.summary} ` : ''}
               {current.minutes} min read.
             </Text>
-            <Button label="Continue lesson" onPress={() => router.push(`/lesson/${current.id}`)} />
+            <Button
+              label={p.doneCount === 0 ? 'Start lesson' : 'Continue lesson'}
+              onPress={() => router.push(`/lesson/${current.id}`)}
+            />
           </Card>
         )}
 
