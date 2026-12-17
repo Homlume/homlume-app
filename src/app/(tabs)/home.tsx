@@ -31,7 +31,14 @@ export default function HomeScreen() {
 
   // "This week": the first two lessons plus one sample task.
   const week = [
-    ...lessons.slice(0, 2).map((l) => ({ key: `l${l.id}`, text: `Read: ${l.title}`, done: p.doneIds.includes(l.id), lessonId: l.id })),
+    ...lessons
+      .slice(0, 2)
+      .map((l) => ({
+        key: `l${l.id}`,
+        text: `Read: ${l.title}`,
+        done: p.doneIds.includes(l.id),
+        lessonId: l.id,
+      })),
     { key: 'task', text: sampleTask, done: false, lessonId: undefined },
   ];
 
@@ -58,15 +65,21 @@ export default function HomeScreen() {
           </Text>
           <ProgressBar value={pct} tone="onNavy" />
           <View style={styles.row}>
-            <Text style={[type.bodySmall, { color: colors.white }]}>{Math.round(pct * 100)}% complete</Text>
-            <Text style={[type.bodySmall, { color: colors.white }]}>About {p.minutesLeft} min left</Text>
+            <Text style={[type.bodySmall, { color: colors.white }]}>
+              {Math.round(pct * 100)}% complete
+            </Text>
+            <Text style={[type.bodySmall, { color: colors.white }]}>
+              About {p.minutesLeft} min left
+            </Text>
           </View>
         </View>
 
         {current && (
           <Card style={styles.next}>
             <Tag label="Next step" tone="accent" />
-            <Text style={[type.h3, { color: colors.navy }]}>{current.nextTitle ?? current.title}</Text>
+            <Text style={[type.h3, { color: colors.navy }]}>
+              {current.nextTitle ?? current.title}
+            </Text>
             <Text style={[type.bodySmall, { color: colors.mutedText }]}>
               {current.summary ? `${current.summary} ` : ''}
               {current.minutes} min read.
@@ -84,7 +97,12 @@ export default function HomeScreen() {
               onPress={() => item.lessonId && router.push(`/lesson/${item.lessonId}`)}
               style={styles.weekRow}>
               <StepStatus state={item.done ? 'done' : 'upcoming'} number={i + 1} />
-              <Text style={[type.body, styles.weekText, { color: item.done ? colors.mutedText : colors.navy }]}>
+              <Text
+                style={[
+                  type.body,
+                  styles.weekText,
+                  { color: item.done ? colors.mutedText : colors.navy },
+                ]}>
                 {item.text}
               </Text>
             </Pressable>
@@ -107,7 +125,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  avatarText: { fontFamily: fonts.headingBlack, fontSize: 16, letterSpacing: 0.32, color: colors.yellow },
+  avatarText: {
+    fontFamily: fonts.headingBlack,
+    fontSize: 16,
+    letterSpacing: 0.32,
+    color: colors.yellow,
+  },
   journey: { backgroundColor: colors.navy, borderRadius: radius.card, padding: 18, gap: 10 },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   next: { gap: 8 },

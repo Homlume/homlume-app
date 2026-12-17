@@ -5,14 +5,15 @@
 This is the Homlume phone app (iPhone and Android). It is built with **Expo**, a free toolkit
 that lets one set of code run on both kinds of phone.
 
-Right now the app is at **step 2 of the v1 build plan: look and feel**. The screens are built
-from the Figma designs, with **sample content** (nothing is saved yet):
+Right now the app is at **step 3 of the v1 build plan: lessons**. The screens are built from the
+Figma designs. All 8 lessons have real, fact-checked text with their sources
+(see [docs/lesson-sources.md](docs/lesson-sources.md)). Progress is still **sample data** (nothing is saved yet):
 
 1. **Welcome** (navy screen with the roof-and-check icon)
 2. **Sign up** (name, email, password, journey stage, province, terms)
 3. **Home** (your journey progress, next step, this week)
 4. **Learn** (the 8-topic learning path)
-5. **Lesson** (lesson 3, Closing costs, with Save and Mark as done)
+5. **Lesson** (each lesson, its sources and the not-advice notice, with Save and Mark as done)
 
 **Tools** and **Profile** are still placeholders. Tapping "Mark as done" really moves you along
 the path, but it resets when you close the app.
@@ -71,7 +72,8 @@ time and 1 minute after that.
 | The four tabs and their icons | `src/app/(tabs)/_layout.tsx` |
 | Home, Learn, Tools, Profile screens | `src/app/(tabs)/home.tsx`, `learn.tsx`, `tools.tsx`, `profile.tsx` |
 | Lesson page | `src/app/lesson/[id].tsx` |
-| Sample lessons (titles, minutes, lesson 3 text) | `src/data/lessons.ts` |
+| Lesson text and sources | `src/data/lessons.ts` |
+| Fact-check notes for every lesson | `docs/lesson-sources.md` |
 | Sample progress (kept in memory only) | `src/state/sample-progress.tsx` |
 | Buttons, cards, tags, chips, icons | `src/components/ui/` |
 | The "Homlume" wordmark with the yellow dot | `src/components/Wordmark.tsx` |
@@ -105,8 +107,8 @@ Those wait until after the lawyer review.
 ## The build plan, step by step
 
 1. **Setup** (done): app skeleton, four tabs, brand colours and fonts.
-2. **Look and feel** (this step): real screens from the Figma designs.
-3. Lessons.
+2. **Look and feel** (done): real screens from the Figma designs.
+3. **Lessons** (this step): 8 plain-language lessons, fact-checked, with sources.
 4. Accounts and the privacy policy.
 5. Tools: cost calculator and buying checklist.
 6. Testing with 10 to 20 people, then the app stores (after the lawyer review).

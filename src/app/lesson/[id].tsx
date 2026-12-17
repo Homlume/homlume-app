@@ -1,9 +1,9 @@
 /**
- * Figma: 5 Lesson page (13:407). SAMPLE content: only lesson 3 has text so far.
- * "Save" and "Mark as done" only change the sample progress in memory.
+ * Figma: 5 Lesson page (13:407). Lesson text and sources live in src/data/lessons.ts.
+ * "Save" and "Mark as done" only change the sample progress in memory (no accounts yet).
  */
 import { router, useLocalSearchParams } from 'expo-router';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { BackLink } from '@/components/ui/BackLink';
@@ -12,7 +12,7 @@ import { Card } from '@/components/ui/Card';
 import { Bullet } from '@/components/ui/icons';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Tag } from '@/components/ui/Tag';
-import { getLesson, lessons } from '@/data/lessons';
+import { FACTS_CHECKED_ON, getLesson, lessons, NOT_ADVICE } from '@/data/lessons';
 import { useSampleProgress } from '@/state/sample-progress';
 import { colors, radius, type } from '@/theme';
 
@@ -39,7 +39,10 @@ export default function LessonScreen() {
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topRow}>
-          <BackLink label="Learn path" onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))} />
+          <BackLink
+            label="Learn path"
+            onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn'))}
+          />
           <Text style={[type.label, { color: colors.mutedText }]}>
             {lesson.id} of {lessons.length}
           </Text>
@@ -48,44 +51,54 @@ export default function LessonScreen() {
         <Tag label={`Lesson ${lesson.id} · ${lesson.minutes} min read`} tone="outline" />
         <Text style={[type.h1, { color: colors.navy }]}>{lesson.headline ?? lesson.title}</Text>
 
-        {lesson.sections ? (
-          lesson.sections.map((s, i) => {
-            if (s.kind === 'paragraph') {
-              return (
-                <Text key={i} style={[type.body, { color: colors.navy }]}>
-                  {s.text}
-                </Text>
-              );
-            }
-            if (s.kind === 'list') {
-              return (
-                <Card key={i} style={{ gap: 10 }}>
-                  <Text style={[type.h3, { color: colors.navy }]}>{s.title}</Text>
-                  {s.items.map((item) => (
-                    <View key={item} style={styles.bulletRow}>
-                      <Bullet />
-                      <Text style={[type.body, { color: colors.navy, flex: 1 }]}>{item}</Text>
-                    </View>
-                  ))}
-                </Card>
-              );
-            }
+        {lesson.sections.map((s, i) => {
+          if (s.kind === 'paragraph') {
             return (
-              <View key={i} style={styles.tip}>
-                <Text style={[type.label, { color: colors.navy }]}>{s.title}</Text>
-                <Text style={[type.bodySmall, { color: colors.navy }]}>{s.text}</Text>
-              </View>
+              <Text key={i} style={[type.body, { color: colors.navy }]}>
+                {s.text}
+              </Text>
             );
-          })
-        ) : (
-          <Text style={[type.body, { color: colors.navy }]}>
-            This lesson is still being written. It will be added in a later build step.
-          </Text>
-        )}
+          }
+          if (s.kind === 'list') {
+            return (
+              <Card key={i} style={{ gap: 10 }}>
+                <Text style={[type.h3, { color: colors.navy }]}>{s.title}</Text>
+                {s.items.map((item) => (
+                  <View key={item} style={styles.bulletRow}>
+                    <Bullet />
+                    <Text style={[type.body, { color: colors.navy, flex: 1 }]}>{item}</Text>
+                  </View>
+                ))}
+              </Card>
+            );
+          }
+          return (
+            <View key={i} style={styles.tip}>
+              <Text style={[type.label, { color: colors.navy }]}>{s.title}</Text>
+              <Text style={[type.bodySmall, { color: colors.navy }]}>{s.text}</Text>
+            </View>
+          );
+        })}
 
-        <Text style={[type.caption, { color: colors.mutedText }]}>
-          General information only. Ask a licensed professional about your situation.
-        </Text>
+        <View style={styles.sources}>
+          <Text style={[type.label, { color: colors.navy }]}>Sources</Text>
+          {lesson.sources.map((source) => (
+            <Pressable
+              key={source.url}
+              accessibilityRole="link"
+              accessibilityHint="Opens in your browser"
+              onPress={() => Linking.openURL(source.url)}
+              hitSlop={4}
+              style={styles.sourceRow}>
+              <Text style={[type.bodySmall, styles.sourceText]}>{source.title}</Text>
+            </Pressable>
+          ))}
+          <Text style={[type.caption, { color: colors.mutedText }]}>
+            Facts checked on {FACTS_CHECKED_ON}.
+          </Text>
+        </View>
+
+        <Text style={[type.caption, { color: colors.mutedText }]}>{NOT_ADVICE}</Text>
 
         <View style={{ flex: 1 }} />
         <View style={styles.actions}>
@@ -117,4 +130,7 @@ const styles = StyleSheet.create({
   bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   tip: { backgroundColor: colors.yellow, borderRadius: radius.card, padding: 16, gap: 4 },
   actions: { flexDirection: 'row', gap: 12 },
+  sources: { gap: 6, marginTop: 4 },
+  sourceRow: { minHeight: 32, justifyContent: 'center' },
+  sourceText: { color: colors.navy, textDecorationLine: 'underline' },
 });
