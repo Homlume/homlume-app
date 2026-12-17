@@ -5,12 +5,19 @@
 This is the Homlume phone app (iPhone and Android). It is built with **Expo**, a free toolkit
 that lets one set of code run on both kinds of phone.
 
-Right now the app is at **step 1 of the v1 build plan: setup**. It opens on the Homlume splash
-screen and has four tabs at the bottom: **Home, Learn, Tools and Profile**. Each tab is a
-placeholder for now that says what will go there. It uses the colours and fonts from the Brand
-kit in Figma.
+Right now the app is at **step 2 of the v1 build plan: look and feel**. The screens are built
+from the Figma designs, with **sample content** (nothing is saved yet):
 
-<img src="docs/preview-home.png" alt="The Home tab of the Homlume app" width="280">
+1. **Welcome** (navy screen with the roof-and-check icon)
+2. **Sign up** (name, email, password, journey stage, province, terms)
+3. **Home** (your journey progress, next step, this week)
+4. **Learn** (the 8-topic learning path)
+5. **Lesson** (lesson 3, Closing costs, with Save and Mark as done)
+
+**Tools** and **Profile** are still placeholders. Tapping "Mark as done" really moves you along
+the path, but it resets when you close the app.
+
+<img src="docs/preview-screens.png" alt="Welcome, Sign up, Home, Learn and Lesson screens" width="100%">
 
 ## See the app on your phone (Expo Go)
 
@@ -60,8 +67,13 @@ time and 1 minute after that.
 | What | Where |
 | --- | --- |
 | Brand colours and fonts | `src/theme.ts` |
+| Welcome and Sign up screens | `src/app/index.tsx`, `src/app/sign-up.tsx` |
 | The four tabs and their icons | `src/app/(tabs)/_layout.tsx` |
-| Home, Learn, Tools, Profile screens | `src/app/(tabs)/index.tsx`, `learn.tsx`, `tools.tsx`, `profile.tsx` |
+| Home, Learn, Tools, Profile screens | `src/app/(tabs)/home.tsx`, `learn.tsx`, `tools.tsx`, `profile.tsx` |
+| Lesson page | `src/app/lesson/[id].tsx` |
+| Sample lessons (titles, minutes, lesson 3 text) | `src/data/lessons.ts` |
+| Sample progress (kept in memory only) | `src/state/sample-progress.tsx` |
+| Buttons, cards, tags, chips, icons | `src/components/ui/` |
 | The "Homlume" wordmark with the yellow dot | `src/components/Wordmark.tsx` |
 | App icon and splash screen images | `assets/` |
 | App name and settings | `app.json` |
@@ -92,8 +104,8 @@ Those wait until after the lawyer review.
 
 ## The build plan, step by step
 
-1. **Setup** (this step): app skeleton, four tabs, brand colours and fonts.
-2. Look and feel: real screens from the Figma designs.
+1. **Setup** (done): app skeleton, four tabs, brand colours and fonts.
+2. **Look and feel** (this step): real screens from the Figma designs.
 3. Lessons.
 4. Accounts and the privacy policy.
 5. Tools: cost calculator and buying checklist.
