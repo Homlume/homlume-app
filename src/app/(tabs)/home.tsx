@@ -4,10 +4,13 @@
  *  - no strikethrough on finished items (Freida's decision, 13 Dec 2026)
  *  - the "Listings near you" card is left out: listings are not part of v1.
  */
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SideMenu } from '@/components/SideMenu';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { ProgressBar } from '@/components/ui/ProgressBar';
@@ -26,6 +29,7 @@ function greeting() {
 
 export default function HomeScreen() {
   const p = useProgress();
+  const [menuOpen, setMenuOpen] = useState(false);
   const current = p.current;
   const pct = p.doneCount / p.total;
 
@@ -43,15 +47,26 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
-          <View style={styles.avatar} accessibilityLabel={`Profile picture for ${p.name}`}>
-            <Text style={styles.avatarText}>{p.initials}</Text>
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={[type.bodySmall, { color: colors.mutedText }]}>{greeting()}</Text>
-            <Text style={[type.h2, { color: colors.navy }]}>Hi, {p.firstName}</Text>
-          </View>
+          <Pressable
+            onPress={() => setMenuOpen(true)}
+            accessibilityRole="button"
+            accessibilityLabel="Open your menu"
+            hitSlop={6}
+            style={({ pressed }) => [styles.me, pressed && { opacity: 0.7 }]}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>{p.initials}</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[type.bodySmall, { color: colors.mutedText }]}>{greeting()}</Text>
+              <View style={styles.nameRow}>
+                <Text style={[type.h2, { color: colors.navy }]}>Hi, {p.firstName}</Text>
+                <Ionicons name="chevron-down" size={18} color={colors.navy} />
+              </View>
+            </View>
+          </Pressable>
           {p.isDemo && <Tag label="Sample data" />}
         </View>
+        <SideMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
 
         <View style={styles.journey}>
           <Text style={[type.caption, { color: colors.yellow }]}>YOUR HOME JOURNEY</Text>
@@ -116,6 +131,8 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
   content: { gap: 8, paddingHorizontal: 20, paddingTop: 8, paddingBottom: 16 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  me: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   avatar: {
     width: 40,
     height: 40,
